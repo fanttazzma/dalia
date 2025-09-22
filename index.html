@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dalias Negras - Sorpresa Gótica</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital@0;1&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(70, 0, 70, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 90% 30%, rgba(50, 0, 50, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 50% 80%, rgba(60, 0, 60, 0.2) 0%, transparent 30%);
+        }
+        
+        /* Pantalla de inicio */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #1a001a 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1.5s ease-out;
+        }
+        
+        .splash-content {
+            text-align: center;
+            padding: 3rem;
+            border: 2px solid #600060;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 30px rgba(128, 0, 128, 0.7);
+            max-width: 500px;
+            animation: pulse 3s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 30px rgba(128, 0, 128, 0.7); }
+            100% { box-shadow: 0 0 50px rgba(180, 0, 180, 0.9); }
+        }
+        
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 2.5rem;
+            color: #e0e0e0;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+            letter-spacing: 2px;
+        }
+        
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        button {
+            padding: 1rem 2.5rem;
+            font-size: 1.3rem;
+            font-family: 'Cinzel Decorative', cursive;
+            background: linear-gradient(to bottom, #400040, #100010);
+            color: #e0e0e0;
+            border: 2px solid #800080;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-shadow: 0 0 5px rgba(255, 0, 255, 0.7);
+        }
+        
+        button:hover {
+            background: linear-gradient(to bottom, #600060, #200020);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.9);
+            transform: scale(1.1);
+        }
+        
+        /* Página principal - Dalias */
+        #main-content {
+            display: none;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at center, #200020 0%, #0a0a0a 100%);
+            overflow: hidden;
+        }
+        
+        .container {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bouquet {
+            position: relative;
+            width: 100%;
+            height: 70%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        
+        .vase {
+            position: absolute;
+            bottom: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #200020, #300030, #200020);
+            border-radius: 10px 10px 50% 50%;
+            box-shadow: 
+                0 0 20px rgba(128, 0, 128, 0.8),
+                inset 0 0 30px rgba(0, 0, 0, 0.7);
+            z-index: 5;
+        }
+        
+        .vase:before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            background: linear-gradient(45deg, transparent 40%, rgba(100, 0, 100, 0.3) 50%, transparent 60%);
+            border-radius: 10px 10px 50% 50%;
+        }
+        
+        .flower {
+            position: absolute;
+            transition: transform 0.5s ease;
+            z-index: 10;
+        }
+        
+        .stem {
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to right, #001a00, #003300, #001a00);
+            bottom: 0;
+            transform-origin: bottom center;
+            z-index: 4;
+        }
+        
+        .blossom {
+            position: relative;
+            transform-origin: bottom center;
+        }
+        
+        .petals {
+            position: relative;
+            animation: gentleFloat 8s infinite ease-in-out;
+        }
+        
+        .petal {
+            position: absolute;
+            background: linear-gradient(to bottom, #200020, #000000);
+            border: 1px solid #500050;
+            border-radius: 50% 50% 50% 50%;
+            box-shadow: 
+                0 0 15px rgba(128, 0, 128, 0.7),
+                inset 0 0 20px rgba(70, 0, 70, 0.8);
+            transform-origin: center bottom;
+        }
+        
+        .center {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(to bottom, #300030, #000000);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            box-shadow: 
+                0 0 20px rgba(128, 0, 128, 0.9),
+                inset 0 0 10px rgba(100, 0, 100, 0.8);
+        }
+        
+        .leaves {
+            position: absolute;
+            width: 30px;
+            height: 45px;
+            background: linear-gradient(45deg, #002000, #003000);
+            border-radius: 50% 0 50% 50%;
+            z-index: 3;
+        }
+        
+        .message {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #500050;
+            border-radius: 10px;
+            max-width: 600px;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 3s ease;
+        }
+        
+        h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        /* Efectos góticos */
+        .gothic-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .candle {
+            position: absolute;
+            width: 15px;
+            height: 100px;
+            background: linear-gradient(to bottom, #202020, #101010, #000000);
+            bottom: 50px;
+            border-radius: 5px;
+        }
+        
+        .candle.left {
+            left: 15%;
+        }
+        
+        .candle.right {
+            right: 15%;
+        }
+        /* Posiciones nuevas velas */
+        .candle.center-left { left: 20%; height: 110px; }
+        .flame.center-left { left: 20%; }
+
+        .candle.center-right { right: 20%; height: 110px; }
+        .flame.center-right { right: 20%; }
+
+        .candle.far-left { left: 10%; height: 120px; }
+        .flame.far-left { left: 10.5%; }
+
+        .candle.far-right { right: 10%; height: 120px; }
+        .flame.far-right { right: 10.5%; }
+        
+
+        /* Opcional: variar animación de las llamas */
+        .flame.center-left, .flame.center-right, .flame.far-left, .flame.far-right {
+            animation: flicker 1.8s infinite alternate;
+        }
+
+        
+        .flame {
+            position: absolute;
+            width: 18px;
+            height: 35px;
+            background: radial-gradient(ellipse at center, #ffaa00, #ff3300 60%, transparent 80%);
+            border-radius: 50% 50% 20% 20%;
+            bottom: 150px;
+            animation: flicker 2s infinite alternate;
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff3300;
+            transform-origin: bottom center;
+        }
+        
+        .flame.left {
+            left: 15.5%;
+        }
+        
+        .flame.right {
+            right: 15.5%;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { 
+                opacity: 0.8; 
+                height: 35px; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1; 
+                height: 40px; 
+                transform: scale(1.1);
+            }
+        }
+        
+        .bat {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: fly 10s infinite linear;
+            opacity: 0.7;
+        }
+        
+        @keyframes fly {
+            0% { 
+                transform: translate(-100px, 100px) rotate(0deg); 
+            }
+            100% { 
+                transform: translate(calc(100vw + 100px), -100px) rotate(360deg); 
+            }
+        }
+        
+        .rose-petals {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .rose-petal {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to bottom, #300030, #200020);
+            border-radius: 50% 50% 50% 50%;
+            opacity: 0.7;
+            animation: falling 10s linear infinite;
+        }
+        
+        @keyframes falling {
+            0% { 
+                top: -50px; 
+                transform: rotate(0deg);
+                opacity: 0.7;
+            }
+            100% { 
+                top: 100vh; 
+                transform: rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .options {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .splash-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .message {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            
+            .vase {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .candle.left, .candle.right {
+                display: none;
+            }
+            
+            .flame.left, .flame.right {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de inicio -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1>¿Quieres ver algo?</h1>
+            <div class="options">
+                <button id="yes-btn">Sí</button>
+                <button id="no-btn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido principal (solo visible si se elige Sí) -->
+    <div id="main-content">
+        <div class="container">
+            <div class="gothic-elements">
+                <div class="candle center-left">
+                    <div class="flame center-left"></div>
+                </div>
+                <div class="candle center-right">
+                    <div class="flame center-right"></div>
+                </div>
+                <div class="candle far-left">
+                    <div class="flame far-left"></div>
+                </div>
+                <div class="candle far-right">
+                    <div class="flame far-right"></div>
+                </div>
+
+                <div class="rose-petals" id="rose-petals"></div>
+                <div id="bats-container"></div>
+                <div class="candle left">
+                    <div class="flame left"></div>
+                </div>
+                <div class="candle right">
+                    <div class="flame right"></div>
+                </div>
+                <div class="rose-petals" id="rose-petals"></div>
+                <div id="bats-container"></div>
+            </div>
+            
+            <div class="bouquet" id="bouquet">
+                <div class="vase"></div>
+                <!-- Las flores se generarán con JavaScript -->
+            </div>
+            
+            <div class="message">
+                <p>Para tí, con el misterio y la elegancia de la noche</p>
+            </div>
+        </div>
+        
+        <audio id="background-music" controls autoplay loop>
+            <source src="deftones.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const bouquet = document.getElementById('bouquet');
+            const rosePetals = document.getElementById('rose-petals');
+            const batsContainer = document.getElementById('bats-container');
+            const audio = document.getElementById('background-music');
+            
+            // Configurar la música
+            audio.volume = 0.7;
+            
+            // Crear murciélagos
+            function createBats() {
+                const batSymbols = ['☿', '𖤐'];
+                const numBats = 20; // Aumentado de los originales
+                
+                for (let i = 0; i < numBats; i++) {
+                    const bat = document.createElement('div');
+                    bat.className = 'bat';
+                    bat.textContent = batSymbols[Math.floor(Math.random() * batSymbols.length)];
+                    
+                    // Variar tamaño
+                    bat.style.fontSize = `${1.5 + Math.random() * 2}rem`;
+                    
+                    // Variar opacidad
+                    bat.style.opacity = `${0.4 + Math.random() * 0.4}`;
+                    
+                    // Variar la animación
+                    const duration = 15 + Math.random() * 20;
+                    const delay = Math.random() * 20;
+                    bat.style.animation = `fly ${duration}s ${delay}s infinite linear`;
+                    
+                    batsContainer.appendChild(bat);
+                }
+            }
+            
+            // Crear pétalos cayendo
+            function createFallingPetals() {
+                for (let i = 0; i < 200; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'rose-petal';
+                    petal.style.left = `${Math.random() * 100}%`;
+                    petal.style.animationDuration = `${10 + Math.random() * 10}s`;
+                    petal.style.animationDelay = `${Math.random() * 10}s`;
+                    petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    petal.style.width = `${15 + Math.random() * 15}px`;
+                    petal.style.height = `${20 + Math.random() * 20}px`;
+                    rosePetals.appendChild(petal);
+                }
+            }
+            
+            // Crear las flores basadas en dalias reales
+            function createFlowers() {
+                const numFlowers = 15;
+                const positions = [
+                    // Centro - más flores juntas
+                    {x: 50, y: 40, scale: 1.0, stemHeight: 220, rotation: 0},
+                    {x: 48, y: 42, scale: 0.9, stemHeight: 210, rotation: 5},
+                    {x: 52, y: 43, scale: 0.9, stemHeight: 215, rotation: -3},
+                    
+                    // Alrededor del centro - más agrupadas
+                    {x: 42, y: 38, scale: 0.85, stemHeight: 200, rotation: -2},
+                    {x: 58, y: 38, scale: 0.85, stemHeight: 200, rotation: 2},
+                    {x: 40, y: 45, scale: 0.8, stemHeight: 190, rotation: -5},
+                    {x: 60, y: 45, scale: 0.8, stemHeight: 190, rotation: 5},
+                    
+                    // Segunda capa - más flores
+                    {x: 35, y: 42, scale: 0.75, stemHeight: 180, rotation: -7},
+                    {x: 65, y: 42, scale: 0.75, stemHeight: 180, rotation: 7},
+                    {x: 45, y: 48, scale: 0.7, stemHeight: 170, rotation: -4},
+                    {x: 55, y: 48, scale: 0.7, stemHeight: 170, rotation: 4},
+                    
+                    // Tercera capa - aún más flores
+                    {x: 30, y: 46, scale: 0.65, stemHeight: 160, rotation: -10},
+                    {x: 70, y: 46, scale: 0.65, stemHeight: 160, rotation: 10},
+                    {x: 38, y: 52, scale: 0.6, stemHeight: 150, rotation: -6},
+                    {x: 62, y: 52, scale: 0.6, stemHeight: 150, rotation: 6}
+                ];
+                
+                for (let i = 0; i < numFlowers; i++) {
+                    // Crear el tallo
+                    const stem = document.createElement('div');
+                    stem.className = 'stem';
+                    stem.style.height = `${positions[i].stemHeight}px`;
+                    stem.style.left = `${positions[i].x}%`;
+                    stem.style.transform = `translateX(-50%) rotate(${positions[i].rotation}deg)`;
+                    
+                    // Crear la flor
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.style.left = `${positions[i].x}%`;
+                    flower.style.bottom = `${positions[i].stemHeight}px`;
+                    
+                    const blossom = document.createElement('div');
+                    blossom.className = 'blossom';
+                    
+                    const petals = document.createElement('div');
+                    petals.className = 'petals';
+                    
+                    // Crear pétalos en varias capas (como una dalia real)
+                    const petalLayers = [16, 14, 12, 10, 8];
+                    const petalSizes = [45, 40, 35, 30, 25];
+                    
+                    for (let layer = 0; layer < petalLayers.length; layer++) {
+                        for (let j = 0; j < petalLayers[layer]; j++) {
+                            const petal = document.createElement('div');
+                            petal.className = 'petal';
+                            petal.style.width = `${petalSizes[layer]}px`;
+                            petal.style.height = `${petalSizes[layer] * 1.2}px`;
+                            // Pétalos más curvados y superpuestos
+                            petal.style.transform = `rotate(${j * (360 / petalLayers[layer])}deg) translateX(${15 + layer * 8}px) rotate(${layer % 2 === 0 ? 5 : -5}deg)`;
+                            petal.style.borderRadius = `50% 60% 50% 50%`;
+                            petals.appendChild(petal);
+                        }
+                    }
+                    
+                    const center = document.createElement('div');
+                    center.className = 'center';
+                    
+                    // Crear hojas - más hojas y mejor distribuidas
+                    const numLeaves = 3;
+                    for (let l = 0; l < numLeaves; l++) {
+                        const leaves = document.createElement('div');
+                        leaves.className = 'leaves';
+                        leaves.style.left = `${positions[i].x}%`;
+                        leaves.style.bottom = `${positions[i].stemHeight * (0.3 + l * 0.2)}px`;
+                        leaves.style.transform = `translateX(-50%) rotate(${Math.random() * 40 - 20}deg)`;
+                        leaves.style.width = `${25 + Math.random() * 15}px`;
+                        leaves.style.height = `${35 + Math.random() * 20}px`;
+                        
+                        bouquet.appendChild(leaves);
+                    }
+                    
+                    // Ensamblar la flor
+                    blossom.appendChild(petals);
+                    blossom.appendChild(center);
+                    flower.appendChild(blossom);
+                    
+                    // Añadir al ramo
+                    bouquet.appendChild(stem);
+                    bouquet.appendChild(flower);
+                    
+                    // Añadir animación sutil
+                    setTimeout(() => {
+                        petals.style.transition = 'transform 3s ease-in-out';
+                        setInterval(() => {
+                            petals.style.transform = `rotate(${Math.random() * 6 - 3}deg)`;
+                            setTimeout(() => {
+                                petals.style.transform = 'rotate(0deg)';
+                            }, 3000);
+                        }, 5000);
+                    }, i * 300);
+                }
+            }
+            
+            // Manejar la elección Sí
+            yesBtn.addEventListener('click', function() {
+                splashScreen.style.opacity = '0';
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    createFlowers();
+                    createFallingPetals();
+                    createBats();
+                    audio.play().catch(e => console.log("La reproducción automática fue prevenida:", e));
+                }, 1500);
+            });
+            
+            // Manejar la elección No
+            noBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.youtube.com/watch?v=XFkzRNyygfk&list=RDXFkzRNyygfk&start_radio=1'; // Video de "Te alejas de mi"
+            });
+        });
+    </script>
+</body>
+</html>
